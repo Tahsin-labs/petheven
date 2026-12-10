@@ -54,3 +54,16 @@ backend/
     ├── app.ts          # Express app setup
     └── server.ts       # Server startup & graceful shutdown
 ```
+
+## Deployment Notes
+1. Set all environment variables from `.env.example` on your hosting platform.
+2. Set `NODE_ENV=production`, `SSL_IS_LIVE=true` (when using live SSLCommerz), and set `BACKEND_URL` and `FRONTEND_URL` to your real deployed URLs so SSLCommerz callbacks (`success_url`, `fail_url`, `cancel_url`, `ipn_url`) and CORS work properly.
+3. Run database migrations on deploy:
+   ```bash
+   npx prisma migrate deploy
+   ```
+4. Build and start:
+   ```bash
+   npm run build
+   npm start
+   ```
